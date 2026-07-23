@@ -554,7 +554,7 @@ export default function Loader({ onDone }: LoaderProps) {
           style={{
             background: '#000000',
             opacity: blackOut ? 1 : 0,
-            transition: 'opacity 0.5s ease',
+            transition: 'opacity 1.2s cubic-bezier(0.4,0,0.2,1)',
             zIndex: 50,
           }}
         />

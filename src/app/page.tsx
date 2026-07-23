@@ -22,10 +22,10 @@ export default function Home() {
   const [eyeOpen,  setEyeOpen]  = useState(false)
 
   const handleLoaderDone = useCallback(() => {
-    // Loader is done → close the curtain → open curtain → remove loader
-    setEyeClose(true)
-    setTimeout(() => setEyeOpen(true),                       500)
-    setTimeout(() => setIsLoading(false),                   1100)
+    // Cosmos fades out (1.2s) → eye curtain closes → opens → loader unmounts
+    setEyeClose(true)                                      // start closing immediately
+    setTimeout(() => setEyeOpen(true),          600)       // hold 0.6s then open
+    setTimeout(() => setIsLoading(false),       1400)      // unmount loader after open
   }, [setIsLoading])
 
   useEffect(() => {
@@ -44,49 +44,51 @@ export default function Home() {
     <>
       {isLoading && <Loader onDone={handleLoaderDone} />}
 
-      {/* Eye-blink curtain — top panel */}
+      {/* Eye-blink curtain — top eyelid */}
       <div
         aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0,
-          left: 0,
-          right: 0,
-          height: '50%',
+          left: '-5%',
+          right: '-5%',
+          height: '55%',
           background: '#000000',
           zIndex: 9998,
           pointerEvents: 'none',
+          borderRadius: '0 0 50% 50%',
           transform: eyeOpen
-            ? 'translateY(-100%)'
+            ? 'translateY(-105%)'
             : eyeClose
             ? 'translateY(0%)'
-            : 'translateY(-100%)',
+            : 'translateY(-105%)',
           transition: eyeOpen
-            ? 'transform 0.6s cubic-bezier(0.76,0,0.24,1)'
-            : 'transform 0.45s cubic-bezier(0.76,0,0.24,1)',
+            ? 'transform 0.75s cubic-bezier(0.87,0,0.13,1)'
+            : 'transform 0.5s cubic-bezier(0.87,0,0.13,1)',
         }}
       />
 
-      {/* Eye-blink curtain — bottom panel */}
+      {/* Eye-blink curtain — bottom eyelid */}
       <div
         aria-hidden="true"
         style={{
           position: 'fixed',
           bottom: 0,
-          left: 0,
-          right: 0,
-          height: '50%',
+          left: '-5%',
+          right: '-5%',
+          height: '55%',
           background: '#000000',
           zIndex: 9998,
           pointerEvents: 'none',
+          borderRadius: '50% 50% 0 0',
           transform: eyeOpen
-            ? 'translateY(100%)'
+            ? 'translateY(105%)'
             : eyeClose
             ? 'translateY(0%)'
-            : 'translateY(100%)',
+            : 'translateY(105%)',
           transition: eyeOpen
-            ? 'transform 0.6s cubic-bezier(0.76,0,0.24,1)'
-            : 'transform 0.45s cubic-bezier(0.76,0,0.24,1)',
+            ? 'transform 0.75s cubic-bezier(0.87,0,0.13,1)'
+            : 'transform 0.5s cubic-bezier(0.87,0,0.13,1)',
         }}
       />
 
