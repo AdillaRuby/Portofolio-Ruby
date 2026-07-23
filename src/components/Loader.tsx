@@ -305,7 +305,8 @@ export default function Loader({ onDone }: LoaderProps) {
   const [phraseIdx, setPhraseIdx] = useState(-1)  // -1 = none shown
   const [phraseVis, setPhraseVis] = useState(false)
   const [nameVis,   setNameVis]   = useState(false)
-  const [blackOut,  setBlackOut]  = useState(false)
+  const [eyeClose,  setEyeClose]  = useState(false)  // panels slide IN (closing)
+  const [eyeOpen,   setEyeOpen]   = useState(false)  // panels slide OUT (opening)
   const [isDone,    setIsDone]    = useState(false)
   const [skipVis,   setSkipVis]   = useState(false)
 
@@ -365,9 +366,10 @@ export default function Loader({ onDone }: LoaderProps) {
       ctrlRef.current.dissolve = true
     }, 4600))
 
-    // Blackout + done
-    T.push(setTimeout(() => setBlackOut(true),                  5000))
-    T.push(setTimeout(() => { setIsDone(true); handleDone() },  5500))
+    // Eye-blink exit: panels close → hold → open → hero revealed
+    T.push(setTimeout(() => setEyeClose(true),                   5000)) // panels slide IN
+    T.push(setTimeout(() => setEyeOpen(true),                    5600)) // panels slide OUT
+    T.push(setTimeout(() => { setIsDone(true); handleDone() },   6200)) // done
 
     return () => T.forEach(clearTimeout)
   }, [handleDone, ctrlRef])
@@ -375,8 +377,9 @@ export default function Loader({ onDone }: LoaderProps) {
   const doSkip = useCallback(() => {
     ctrlRef.current.dissolve = true
     setNameVis(false)
-    setTimeout(() => setBlackOut(true), 200)
-    setTimeout(() => { setIsDone(true); handleDone() }, 700)
+    setTimeout(() => setEyeClose(true), 200)
+    setTimeout(() => setEyeOpen(true),  700)
+    setTimeout(() => { setIsDone(true); handleDone() }, 1200)
   }, [handleDone, ctrlRef])
 
   if (isDone) return null
@@ -548,14 +551,41 @@ export default function Loader({ onDone }: LoaderProps) {
           </svg>
         </button>
 
-        {/* ── Blackout ── */}
+        {/* ── Eye-blink curtain: top panel ── */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute left-0 right-0 pointer-events-none"
           style={{
+            top: 0,
+            height: '50%',
             background: '#000000',
-            opacity: blackOut ? 1 : 0,
-            transition: 'opacity 0.5s ease',
             zIndex: 50,
+            transform: eyeOpen
+              ? 'translateY(-100%)'
+              : eyeClose
+              ? 'translateY(0%)'
+              : 'translateY(-100%)',
+            transition: eyeOpen
+              ? 'transform 0.55s cubic-bezier(0.76,0,0.24,1)'
+              : 'transform 0.45s cubic-bezier(0.76,0,0.24,1)',
+          }}
+        />
+
+        {/* ── Eye-blink curtain: bottom panel ── */}
+        <div
+          className="absolute left-0 right-0 pointer-events-none"
+          style={{
+            bottom: 0,
+            height: '50%',
+            background: '#000000',
+            zIndex: 50,
+            transform: eyeOpen
+              ? 'translateY(100%)'
+              : eyeClose
+              ? 'translateY(0%)'
+              : 'translateY(100%)',
+            transition: eyeOpen
+              ? 'transform 0.55s cubic-bezier(0.76,0,0.24,1)'
+              : 'transform 0.45s cubic-bezier(0.76,0,0.24,1)',
           }}
         />
       </div>
