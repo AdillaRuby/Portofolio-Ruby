@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    @apply box-border;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    /* ─── Light Theme ─── */
+    --bg: #ffffff;
+    --bg-secondary: #f8f8fa;
+    --bg-card: #fafafc;
+    --text: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #a1a1aa;
+    --border: #e4e4e7;
+    --border-light: #f0f0f2;
+    --accent: #09090b;
+    --accent-hover: #3f3f46;
+    --accent-soft: rgba(0, 0, 0, 0.05);
+    --accent-blue: #6366f1;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-md: 0 6px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.10);
+    --section-bg: rgba(248,248,250,0.7);
+    --radius: 18px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-theme="dark"] {
+    /* ─── Dark Theme ─── */
+    --bg: #09090b;
+    --bg-secondary: #111113;
+    --bg-card: #18181b;
+    --text: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --border: #27272a;
+    --border-light: #1f1f22;
+    --accent: #fafafa;
+    --accent-hover: #e4e4e7;
+    --accent-soft: rgba(255, 255, 255, 0.05);
+    --accent-blue: #818cf8;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.4);
+    --shadow-md: 0 6px 20px rgba(0,0,0,0.5);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.65);
+    --section-bg: rgba(9,9,11,0.6);
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    @apply overflow-x-hidden;
+    transition: background-color var(--transition), color var(--transition);
+    font-family: var(--font-geist-sans), -apple-system, 'SF Pro Display', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  /* ─── Focus Visible ─── */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-offset-2;
+    ring-color: var(--accent-blue);
+    ring-offset-color: var(--bg);
+  }
+
+  /* ─── Selection ─── */
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.2);
+    color: var(--text);
+  }
+}
+
+@layer utilities {
+  /* ─── Custom Scrollbar ─── */
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    @apply rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+
+  /* ─── Reduced Motion ─── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ─── GSAP initial states (managed by JS) ─── */
+.gsap-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ─── Lenis smooth scroll ─── */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}

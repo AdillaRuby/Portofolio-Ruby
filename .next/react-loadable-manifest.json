@@ -1,0 +1,57 @@
+{
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5139,
+    "files": [
+      "static/chunks/139.7a5a8e93a21948c1.js"
+    ]
+  },
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 1646,
+    "files": [
+      "static/chunks/646.f342b7cffc01feb0.js"
+    ]
+  },
+  "app\\page.tsx -> @/components/Loader": {
+    "id": 1700,
+    "files": [
+      "static/chunks/700.735d7e0403219006.js"
+    ]
+  },
+  "app\\page.tsx -> @/components/sections/Hero": {
+    "id": 3920,
+    "files": [
+      "static/chunks/920.ae85cd0b8e0f858b.js"
+    ]
+  },
+  "components\\Loader.tsx -> three/examples/jsm/postprocessing/EffectComposer.js": {
+    "id": 2006,
+    "files": [
+      "static/chunks/6.f7a2bf3e96ecc5d0.js"
+    ]
+  },
+  "components\\Loader.tsx -> three/examples/jsm/postprocessing/RenderPass.js": {
+    "id": 6170,
+    "files": [
+      "static/chunks/789.074f6972cd51bcbf.js"
+    ]
+  },
+  "components\\Loader.tsx -> three/examples/jsm/postprocessing/UnrealBloomPass.js": {
+    "id": 6451,
+    "files": [
+      "static/chunks/451.beceb6f82e5c264a.js"
+    ]
+  },
+  "components\\sections\\Hero.tsx -> @/components/ui/DotGrid": {
+    "id": 5343,
+    "files": [
+      "static/css/8e03108f23f4a882.css",
+      "static/chunks/343.4ab00185fe806b56.js"
+    ]
+  },
+  "hooks\\useLenis.ts -> lenis": {
+    "id": 2691,
+    "files": [
+      "static/chunks/691.02ccf0790505049d.js"
+    ]
+  }
+}
