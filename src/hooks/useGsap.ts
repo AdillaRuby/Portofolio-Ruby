@@ -86,40 +86,38 @@ export function useHeroReveal() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 })
-
-      tl.from('.hero-label', {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        ease: GSAP_EASE,
+      // Set initial clipPath — collapsed to center (like closed eyes)
+      gsap.set(['.hero-heading', '.hero-sub', '.hero-cta', '.hero-social'], {
+        clipPath: 'inset(50% 0% 50% 0%)',
+        opacity: 1,
       })
-        .from('.hero-heading', {
-          opacity: 0,
-          y: 60,
-          duration: 1,
+
+      const tl = gsap.timeline({ delay: 0.2 })
+
+      // "Eye opening" blink — clipPath expands from vertical center outward
+      tl.to('.hero-heading', {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'expo.out',
+      })
+        .to('.hero-sub', {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.65,
           stagger: 0.1,
-          ease: GSAP_EASE,
-        }, '-=0.3')
-        .from('.hero-sub', {
-          opacity: 0,
-          y: 30,
-          duration: 0.7,
-          ease: GSAP_EASE,
-        }, '-=0.5')
-        .from('.hero-cta', {
-          opacity: 0,
-          y: 20,
+          ease: 'expo.out',
+        }, '-=0.45')
+        .to('.hero-cta', {
+          clipPath: 'inset(0% 0% 0% 0%)',
           duration: 0.6,
           stagger: 0.1,
-          ease: GSAP_EASE,
-        }, '-=0.4')
-        .from('.hero-social', {
-          opacity: 0,
-          y: 10,
+          ease: 'expo.out',
+        }, '-=0.35')
+        .to('.hero-social', {
+          clipPath: 'inset(0% 0% 0% 0%)',
           duration: 0.5,
           stagger: 0.08,
-          ease: GSAP_EASE,
+          ease: 'expo.out',
         }, '-=0.3')
     }, sectionRef)
 
