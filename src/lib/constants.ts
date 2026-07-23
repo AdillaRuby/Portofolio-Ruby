@@ -152,6 +152,6 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 // ─── GSAP Animation Defaults ──────────────────────────────────────────
 
-export const GSAP_EASE = 'power3.out'
-export const GSAP_DURATION = 0.8
+export const GSAP_EASE = 'expo.out'
+export const GSAP_DURATION = 1.0
 export const GSAP_STAGGER = 0.15
